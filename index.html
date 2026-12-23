@@ -8,9 +8,10 @@
 <style>body{margin:0} #panel{position:fixed;z-index:9999;top:8px;left:8px;color:white;background:#172b39;padding:8px;border-radius:8px}button{padding:10px} #status{font:14px sans-serif}</style>
 </head>
 <body>
-<div id="panel"><span id="design"><button onclick="color('#C62828')">Red Chair</button><button onclick="color('#1565C0')">Blue Chair</button><button onclick="moveChair(-1.5)">Layout A</button><button onclick="moveChair(1.5)">Layout B</button><button onclick="wall('#E8DCC8')">Beige Wall</button><button onclick="wall('#A8BBA2')">Green Wall</button><button onclick="resetRoom()">Reset</button></span><button id="enter">Enter VR</button><button id="exit" hidden>Exit VR</button><button id="reset" hidden>Recenter</button><span id="status"></span></div>
+<div id="panel"><span id="design"><button onclick="color('#C56B45')">Terracotta Chair</button><button onclick="color('#78866B')">Olive Chair</button><button onclick="moveChair(-1.5)">Layout A</button><button onclick="moveChair(1.5)">Layout B</button><button onclick="wall('#D8C3A5')">Sand Wall</button><button onclick="wall('#B7A99A')">Taupe Wall</button><button onclick="floor('#C8A27A')">Sand Floor</button>
+<button onclick="floor('#8B735B')">Walnut Floor</button><button onclick="resetRoom()">Reset</button></span><button id="enter">Enter VR</button><button id="exit" hidden>Exit VR</button><button id="reset" hidden>Recenter</button><span id="status"></span></div>
   <a-scene vr-mode-ui="enabled: false" background="color: #D9E8F0">
-    <a-box position="0 -0.05 -2" width="5" height="0.1" depth="4" color="#D8C2A8"></a-box>
+    <a-box id="floor" position="0 -0.05 -2" width="5" height="0.1" depth="4" color="#D8C2A8"></a-box>
     <a-box id="backWall" position="0 1.5 -4" width="5" height="3" depth="0.1" color="#A8BBA2"></a-box>
     <a-box position="-2.5 1.5 -2" width="0.1" height="3" depth="4" color="#C5D0C9"></a-box>
     <a-box position="2.5 1.5 -2" width="0.1" height="3" depth="4" color="#C5D0C9"></a-box>
@@ -28,7 +29,8 @@
 function color(c){document.querySelectorAll(".chairColor").forEach(e=>e.setAttribute("color",c));}
 function moveChair(x){document.querySelector("#chair").setAttribute("position",{x,y:0,z:-2});}
 function wall(c){document.querySelector("#backWall").setAttribute("color",c);}
-function resetRoom(){color("#C62828");moveChair(0);wall("#E8DCC8");}
+  function floor(c){document.querySelector("#floor").setAttribute("color",c);}
+  function resetRoom(){color("#C56B45");moveChair(0);wall("#D8C3A5");floor("#D8C2A8");}
 const scene=document.querySelector('a-scene'), view=document.querySelector('#view');
 const enter=document.querySelector('#enter'), exit=document.querySelector('#exit'), reset=document.querySelector('#reset'), status=document.querySelector('#status');
 scene.addEventListener('loaded',()=>{
